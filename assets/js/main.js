@@ -35,6 +35,11 @@ document.getElementById("theme-button").addEventListener("click", async (event) 
     return;
   }
 
+  event.currentTarget.querySelector("svg").animate(
+    { transform: ["rotate(0)", "rotate(360deg)"] },
+    { duration: 600, easing: "ease-in-out" }
+  );
+
   // The new theme opens as a circle from the centre of the button.
   const box = event.currentTarget.getBoundingClientRect();
   const x = box.left + box.width / 2;
