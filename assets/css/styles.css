@@ -94,8 +94,8 @@ a:hover {
   transition: font-weight 0.25s, font-variation-settings 0.25s;
 }
 
-/* The main action is already stretched. */
-.button--main { --stretch: 0.55; font-weight: 760; font-variation-settings: "FLAR" 100, "VOLM" 100; }
+/* The main action is bold from the start. */
+.button--main { font-weight: 760; font-variation-settings: "FLAR" 100, "VOLM" 100; }
 
 .elastic {
   display: block;
