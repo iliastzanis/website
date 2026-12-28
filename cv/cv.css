@@ -1,0 +1,139 @@
+/* One A4 page. Sizes are in mm and pt because the target is the printed PDF. */
+@font-face {
+  font-family: "Commissioner";
+  src: url("../assets/fonts/commissioner-latin.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --slate: #606e87;
+  --shirt: #16151a;
+  --soft: #535c6e;
+  --link: #3d4f75;
+  --photo: 66mm;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+
+html { background: #d5dae3; }
+
+body {
+  margin: 0;
+  color: var(--shirt);
+  font: 400 9.4pt/1.42 "Commissioner", sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 1fr 56mm;
+  grid-template-rows: auto 1fr;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+}
+
+h1, h2, h3, .role, .lead { font-variation-settings: "FLAR" 100, "VOLM" 100; }
+
+a { color: var(--link); text-decoration-thickness: 0.5pt; text-underline-offset: 0.18em; }
+
+/* Header: the name runs behind the portrait, as on the website ----------- */
+
+header { grid-column: 1 / -1; color: #fff; }
+header a { color: inherit; }
+
+.stage {
+  position: relative;
+  height: 58mm;
+  background: var(--slate);
+}
+
+h1 { font-size: 34.5mm; font-weight: 760; line-height: 1; letter-spacing: -0.045em; }
+
+h1 span { position: absolute; top: 8mm; }
+h1 span:first-child { right: calc(100% - 69mm); }
+h1 span:last-child { left: 101.5mm; }
+
+.stage img {
+  position: absolute;
+  z-index: 1;
+  left: 53.2mm;
+  bottom: calc(var(--photo) * -0.115);
+  width: var(--photo);
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 1fr 56mm;
+  grid-template-rows: auto 1fr;
+  padding: 9.5mm 0 5.5mm 12mm;
+  background: var(--shirt);
+}
+
+.role { font-size: 17pt; font-weight: 640; line-height: 1.15; }
+
+.lead { grid-column: 1; max-width: 100mm; margin-top: 1.5mm; font-size: 11pt; line-height: 1.35; }
+
+address {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-content: end;
+  margin-top: -4mm;
+  font-size: 9pt;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+address span:empty { display: none; }
+address a { text-decoration: none; }
+
+/* Body ------------------------------------------------------------------- */
+
+main { padding: 7mm 10mm 0 12mm; }
+
+aside { padding: 7mm 10mm 0 0; font-size: 9pt; }
+
+h2 { margin-bottom: 2.5mm; font-size: 15pt; font-weight: 660; line-height: 1.1; letter-spacing: -0.015em; }
+
+article + h2,
+aside * + h2 { margin-top: 6.5mm; }
+
+h3 { font-size: 11pt; font-weight: 660; line-height: 1.25; }
+
+aside h3 { font-size: 9.6pt; }
+aside p + h3 { margin-top: 2.5mm; }
+
+.when { color: var(--soft); }
+
+/* The double line is the piping on the shirt collar. */
+article { position: relative; padding-left: 5.5mm; }
+
+article::before {
+  content: "";
+  position: absolute;
+  inset-block: 1mm 0;
+  left: 0;
+  width: 2mm;
+  border-inline: 0.55mm solid var(--slate);
+}
+
+article + article { padding-top: 4mm; }
+article + article::before { top: 0; }
+
+ul { margin-top: 1mm; padding-left: 3.6mm; }
+
+li { padding-left: 0.4mm; }
+li + li { margin-top: 0.6mm; }
+li::marker { color: var(--slate); }
+
+strong, dt { font-weight: 640; }
+
+dd + dt { margin-top: 1.3mm; }

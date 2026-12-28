@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ilias Tzanis, software engineer</title>
+  <meta name="description"
+    content="Ilias Tzanis, software engineer in Greece. Web applications in Laravel and JavaScript, and the integrations behind them." />
+  <link rel="canonical" href="https://iliastzanis.com/" />
+  <meta name="theme-color" content="#606e87" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ilias Tzanis, software engineer" />
+  <meta property="og:description" content="Web applications in Laravel and JavaScript, and the integrations behind them." />
+  <meta property="og:url" content="https://iliastzanis.com/" />
+  <meta property="og:image" content="https://iliastzanis.com/assets/img/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+  <link rel="preload" href="assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <script>
+    // Runs before first paint so a saved theme never flashes. No saved theme = follow the system.
+    try {
+      const saved = localStorage.getItem("selected-theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch { /* storage blocked: follow the system */ }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#building">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner wrap">
+      <nav class="masthead__nav" aria-label="Main">
+        <a href="#building">Project</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" id="theme-button" type="button" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.75" />
+          <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero__stage">
+      <h1 class="name"><span>Ilias</span> <span>Tzanis</span></h1>
+      <img class="portrait" src="assets/img/ilias-tzanis-cutout-1280.webp"
+        srcset="assets/img/ilias-tzanis-cutout-640.webp 640w, assets/img/ilias-tzanis-cutout-1280.webp 1280w"
+        sizes="(max-width: 820px) 100vw, 42vw" width="1280" height="1280" alt="Portrait of Ilias Tzanis"
+        fetchpriority="high" />
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="band__inner wrap">
+      <p class="band__lead">Software engineer. I&nbsp;build web applications and the integrations behind them.</p>
+      <div>
+        <p>
+          Right now I’m building my own Laravel product. Before that I was at Omilia, building payment and
+          card integrations for Capital One and working with clients like Optus and Lyca.
+        </p>
+        <ul class="band__links">
+          <li><a data-email>Email me</a></li>
+          <li><a href="assets/pdf/IliasTzanisCV.pdf" download>Download CV</a></li>
+          <li><a href="https://www.linkedin.com/in/ilias-tzanis/">LinkedIn</a></li>
+          <li><a href="https://github.com/iliastzanis">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="building" aria-labelledby="building-title">
+      <h2 id="building-title">What I’m building</h2>
+
+      <article class="product">
+        <h3>My own SaaS</h3>
+        <p>
+          A web application for accounting offices. I work on all of it: the database, the interface, the tests and the
+          servers it runs on.
+        </p>
+        <dl class="highlights">
+          <div>
+            <dt>Built with</dt>
+            <dd>Laravel, PHP, PostgreSQL, Tailwind CSS</dd>
+          </div>
+          <div>
+            <dt>Tested with</dt>
+            <dd>Around 800 automated tests in Pest, run on GitHub Actions</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>In development</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+
+      <div class="jobs">
+      <article class="job">
+        <div class="job__when">
+          <p>Mar 2025 to Sep 2026</p>
+          <p>Remote</p>
+        </div>
+        <div class="job__what">
+          <h3>Omilia</h3>
+          <p class="job__role">Software engineer</p>
+          <p>
+            I developed and maintained applications for banking, telecoms and utilities clients on Omilia’s platform
+            for automated customer conversations. I wrote the application logic, REST integrations, JSON mappings and
+            data transformations in JavaScript, and used Bash for automation and environment configuration. I also
+            wrote the automated tests, and traced failures back to the application or the integration that caused them.
+          </p>
+          <dl class="highlights">
+            <div>
+              <dt>Capital One</dt>
+              <dd>My main project. I built many integrations for payments, credit cards and debit cards, and the flows
+                for new application features.</dd>
+            </div>
+            <div>
+              <dt>Optus</dt>
+              <dd>Spent a month on site in Australia, supporting the client alongside the project team.</dd>
+            </div>
+            <div>
+              <dt>Energy sector</dt>
+              <dd>Set up applications for energy clients from shared boilerplates.</dd>
+            </div>
+            <div>
+              <dt>Lyca</dt>
+              <dd>Wrote the prompts, instructions and JavaScript logic for new AI agents that work out what a customer
+                needs.</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job__when">
+          <p>Jun 2024 to Mar 2025</p>
+          <p>Remote</p>
+        </div>
+        <div class="job__what">
+          <h3>European Dynamics</h3>
+          <p class="job__role">IT consultant, second-level support</p>
+          <p>
+            I investigated software errors, performance problems and recurring incidents in enterprise applications.
+            I watched system health in Grafana, read the logs to find likely causes, and worked with the development
+            and infrastructure teams on fixes. Incidents ran through ServiceNow, against SLA deadlines.
+          </p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job__when">
+          <p>Mar 2023 to Apr 2024</p>
+          <p>Igoumenitsa</p>
+        </div>
+        <div class="job__what">
+          <h3>.COM Business Computing</h3>
+          <p class="job__role">Web developer and technician</p>
+          <p>
+            I looked after client websites on WordPress and Joomla, and handled hardware, software and network support
+            for local businesses.
+          </p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+
+      <article class="paper">
+        <h3>
+          <a href="https://www.mdpi.com/2078-2489/15/8/500">Bridging Linguistic Gaps: Developing a Greek Text
+            Simplification Dataset</a>
+        </h3>
+        <p>
+          Text simplification has been studied far less in Greek than in English. With five co-authors, I helped build a
+          dataset of more than 7,500 Greek Wikipedia sentences annotated with simpler versions, along with the
+          metrics to evaluate models on it.
+        </p>
+        <p class="paper__source">Published in <cite>Information</cite> (MDPI), August 2024</p>
+      </article>
+
+      <article class="thesis">
+        <h3><a href="https://github.com/iliastzanis/MScThesis-IonianUniversity">Bitcoin price prediction</a></h3>
+        <p>
+          My MSc thesis. I compared ARIMAX, SVM and LSTM models on historical market data, with the data pipeline
+          written in Python.
+        </p>
+      </article>
+    </section>
+
+    <div class="pair">
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl class="skills">
+          <dt>Languages</dt>
+          <dd>PHP, JavaScript, SQL, Python, Bash, HTML, CSS</dd>
+          <dt>Backend</dt>
+          <dd>Laravel, PostgreSQL, REST APIs, JSON and XML</dd>
+          <dt>Testing</dt>
+          <dd>Pest, automated regression tests, GitHub Actions</dd>
+          <dt>Operations</dt>
+          <dd>Linux, Nginx, Grafana, ServiceNow, log analysis</dd>
+          <dt>Spoken</dt>
+          <dd>Greek (native), English (professional), German</dd>
+        </dl>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="degree">
+          <h3>MSc, Big Data and Networked Systems</h3>
+          <p>Ionian University, Corfu, 2024</p>
+        </div>
+        <div class="degree">
+          <h3>BSc, Informatics</h3>
+          <p>Ionian University, Corfu, 2022</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Hiring, or have something to build?</h2>
+      <p>
+        I’m interested in software engineering, backend development and system integrations.
+        I’m based in Igoumenitsa, Greece, and happy to work remotely.
+      </p>
+      <p class="contact__email">
+        <a data-email data-email-text>Email me</a>
+        <noscript>iliastzanis1 [at] gmail [dot] com</noscript>
+      </p>
+    </div>
+    <svg class="collar" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path class="collar__shirt" d="M0 10Q720 230 1440 10V200H0Z" />
+      <path class="collar__line" d="M0 10Q720 230 1440 10" />
+      <path class="collar__line" d="M0 46Q720 266 1440 46" />
+    </svg>
+    <div class="closing">
+      <ul class="closing__links wrap">
+        <li><a href="assets/pdf/IliasTzanisCV.pdf" download>Download CV</a></li>
+        <li><a href="https://www.linkedin.com/in/ilias-tzanis/">LinkedIn</a></li>
+        <li><a href="https://github.com/iliastzanis">GitHub</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ilias Tzanis",
+      "url": "https://iliastzanis.com/",
+      "image": "https://iliastzanis.com/assets/img/ilias-tzanis.jpg",
+      "jobTitle": "Software Engineer",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ionian University" },
+      "sameAs": [
+        "https://www.linkedin.com/in/ilias-tzanis/",
+        "https://github.com/iliastzanis"
+      ],
+      "knowsAbout": ["PHP", "Laravel", "PostgreSQL", "REST API integration", "JavaScript", "SQL", "Bash", "Python"]
+    }
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Ilias Tzanis, Software Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg" />
+  <link rel="stylesheet" href="cv.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="stage">
+        <h1><span>Ilias</span> <span>Tzanis</span></h1>
+        <img src="portrait.webp" alt="" />
+      </div>
+      <div class="band">
+        <p class="role">Software engineer</p>
+        <p class="lead">I build web applications and the integrations behind them, from the database to the server.</p>
+        <address>
+          <span id="phone"></span>
+          <a data-email></a>
+          <a href="https://iliastzanis.com/">iliastzanis.com</a>
+          <a href="https://www.linkedin.com/in/ilias-tzanis/">linkedin.com/in/ilias-tzanis</a>
+          <a href="https://github.com/iliastzanis">github.com/iliastzanis</a>
+          <span>Igoumenitsa, Greece</span>
+        </address>
+      </div>
+    </header>
+
+    <main>
+      <h2>Experience</h2>
+
+      <article>
+        <h3>Omilia</h3>
+        <p class="when">Software Engineer, March 2025 to September 2026, remote</p>
+        <ul>
+          <li>Developed and maintained applications for banking, telecommunications and utilities clients: application
+            logic, REST API integrations, JSON mappings and data transformations in JavaScript.</li>
+          <li><strong>Capital One:</strong> main project. Built many integrations for payments, credit cards and debit
+            cards, and the flows for new application features, as part of the project team.</li>
+          <li><strong>Optus:</strong> spent one month on site in Australia, supporting the client alongside the project
+            team.</li>
+          <li><strong>Energy sector:</strong> set up applications for energy clients from shared boilerplates.</li>
+          <li><strong>Lyca:</strong> wrote the prompts, instructions and JavaScript logic for new AI agents.</li>
+          <li>Created automated tests, investigated failures, and wrote Bash scripts for automation and environment
+            configuration.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>European Dynamics</h3>
+        <p class="when">IT Consultant, Second-Level Support, June 2024 to March 2025, remote</p>
+        <ul>
+          <li>Investigated software errors, performance problems and recurring incidents in enterprise applications,
+            using application logs and Grafana.</li>
+          <li>Worked with development and infrastructure teams on permanent fixes.</li>
+          <li>Managed incidents and service requests in ServiceNow within SLA targets.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>.COM Business Computing</h3>
+        <p class="when">Web Developer and Technician, March 2023 to April 2024, Igoumenitsa</p>
+        <ul>
+          <li>Maintained client websites on WordPress and Joomla, and provided hardware, software and network
+            support.</li>
+        </ul>
+      </article>
+
+      <h2>Project</h2>
+
+      <article>
+        <h3>My own SaaS product</h3>
+        <p class="when">Web application for accounting offices, 2026 to present, in development</p>
+        <ul>
+          <li>Working on all of it: the database, the interface, the tests and the servers it runs on.</li>
+          <li>Built with Laravel, PHP, PostgreSQL and Tailwind CSS.</li>
+          <li>Around 800 automated tests in Pest, with static analysis, run on GitHub Actions.</li>
+        </ul>
+      </article>
+    </main>
+
+    <aside>
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt>
+        <dd>PHP, JavaScript, SQL, Python, Bash, HTML, CSS</dd>
+        <dt>Backend</dt>
+        <dd>Laravel, PostgreSQL, REST APIs, JSON, XML</dd>
+        <dt>Testing</dt>
+        <dd>Pest, regression testing, static analysis, GitHub Actions</dd>
+        <dt>Operations</dt>
+        <dd>Linux, Nginx, Grafana, ServiceNow, log analysis, incident management</dd>
+        <dt>Tools</dt>
+        <dd>Git, GitHub, GitLab, WordPress, AI-assisted development tools</dd>
+        <dt>Spoken</dt>
+        <dd>Greek (native), English (professional), German</dd>
+      </dl>
+
+      <h2>Education</h2>
+      <h3>MSc, Big Data and Networked Systems</h3>
+      <p class="when">Ionian University, 2024</p>
+      <p>Thesis: <a href="https://github.com/iliastzanis/MScThesis-IonianUniversity">Bitcoin price prediction using deep
+          learning</a></p>
+      <h3>BSc, Informatics</h3>
+      <p class="when">Ionian University, 2022</p>
+
+      <h2>Research</h2>
+      <p><a href="https://www.mdpi.com/2078-2489/15/8/500">Bridging Linguistic Gaps: Developing a Greek Text
+          Simplification Dataset</a></p>
+      <p class="when">Co-author. Information (MDPI), August 2024</p>
+    </aside>
+  </div>
+  <script>
+    // Same as on the website: the address is not in the HTML for simple scrapers to collect.
+    const address = ["iliastzanis1", "gmail.com"].join("@");
+    const email = document.querySelector("[data-email]");
+    email.href = `mailto:${address}`;
+    email.textContent = address;
+  </script>
+</body>
+
+</html>
