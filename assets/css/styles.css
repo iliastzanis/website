@@ -295,12 +295,13 @@ main {
   content: "";
   position: absolute;
   inset: 0 -0.625rem;
+  transition: transform 0.4s; /* as slow as the item, or a second press could miss */
 }
 
 .theme::after { inset: 0; }
 
 .masthead a:active::after,
-.theme:active::after { transform: scale(1.087); }
+.theme:active::after { transform: scale(1.087); transition: none; }
 
 .theme {
   position: relative;
@@ -679,7 +680,9 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
   .elastic path,
   .button:active path,
   .masthead a,
-  .theme { transition: none; }
+  .masthead a::after,
+  .theme,
+  .theme::after { transition: none; }
 
   .name span,
   .jobs::before { animation: none; }
