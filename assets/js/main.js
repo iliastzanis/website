@@ -13,6 +13,9 @@ new IntersectionObserver(([hero]) => {
   masthead.classList.toggle("is-floating", !hero.isIntersecting);
 }).observe(document.querySelector(".hero"));
 
+/* Safari on iPhone shows :active styles only when the page listens for touches. */
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 /* Theme: follows the system until the visitor picks one. The saved value is read in <head>. */
 const root = document.documentElement;
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
