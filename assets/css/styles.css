@@ -614,11 +614,15 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
   mix-blend-mode: normal;
 }
 
-/* On iPhone and iPad main.js fades the colours instead. Only elements that set
-   a colour of their own are listed: the rest inherit it, already fading. */
-.is-fading :is(body, main, .edge, main a, .job__when, .job__role, .paper__source, .degree p) {
-  transition: color 0.8s ease-in-out, background-color 0.8s ease-in-out;
+/* On iPhone and iPad main.js fades the colours instead, for as long as FADE there.
+   Only elements that set a text colour of their own are listed: the rest inherit it,
+   already fading. main inherits it too, so it must fade nothing but its background,
+   or Safari holds back all the text in it until the fade of the body is over. */
+.is-fading :is(body, main a, .job__when, .job__role, .paper__source, .degree p) {
+  transition: color 0.3s ease-in-out;
 }
+
+.is-fading :is(main, .edge) { transition: background-color 0.3s ease-in-out; }
 
 /* Small screens --------------------------------------------------------- */
 

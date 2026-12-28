@@ -8,10 +8,15 @@ document.querySelectorAll("[data-email]").forEach((link) => {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Phones and tablets: the same motion on a small screen feels slow, so it is shorter there.
+const isTouch = window.matchMedia("(pointer: coarse)").matches;
+
 /* Menu: floats once the hero, and the menu in it, is out of view. It slides in, and the
    same animation runs backwards to slide it out, also when it is only halfway. Out is
-   three times as fast, so the pill does not hang over the hero once the page is at the top. */
+   faster, so the pill does not hang over the hero once the page is at the top. */
 const masthead = document.querySelector(".masthead");
+const slideIn = isTouch ? 350 : 600;
+const slideOut = 200;
 let slide = null;
 
 new IntersectionObserver((entries) => {
@@ -19,7 +24,7 @@ new IntersectionObserver((entries) => {
 
   if (slide) {
     if (slide.playbackRate > 0 !== floating) {
-      slide.playbackRate = floating ? 1 : -3;
+      slide.playbackRate = floating ? 1 : -slideIn / slideOut;
       slide.play();
     }
     return;
@@ -30,7 +35,7 @@ new IntersectionObserver((entries) => {
 
   slide = masthead.animate(
     { transform: ["translateY(-150%)", "none"] },
-    { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+    { duration: slideIn, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
   );
   slide.onfinish = () => {
     if (slide.playbackRate > 0) return;
@@ -70,7 +75,9 @@ let transition = null;
 // On iPhone and iPad a view transition leaves out the part of the page behind Safari's
 // bottom bar, which goes black until it ends. There the colours fade in place instead.
 const isIos = CSS.supports("-webkit-touch-callout", "none");
-const duration = isIos ? 800 : 1100;
+const fades = isIos || !document.startViewTransition;
+const FADE = 300; // the same as for .is-fading in styles.css
+const duration = fades ? FADE : isTouch ? 450 : 1100;
 const easing = "cubic-bezier(0.65, 0, 0.35, 1)";
 let fadeEnd;
 
@@ -96,7 +103,7 @@ document.getElementById("theme-button").addEventListener("click", async (event) 
     { duration, easing }
   );
 
-  if (isIos || !document.startViewTransition) {
+  if (fades) {
     clearTimeout(fadeEnd);
     root.classList.add("is-fading");
     apply();
