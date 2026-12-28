@@ -13,6 +13,22 @@ new IntersectionObserver(([hero]) => {
   masthead.classList.toggle("is-floating", !hero.isIntersecting);
 }).observe(document.querySelector(".hero"));
 
+/* Status bar on iPhone: the section at the top edge of the screen sets its colour. */
+const edge = document.querySelector(".edge");
+const edgeColours = new Map([
+  [document.querySelector(".hero"), "var(--slate)"],
+  [document.querySelector(".band"), "var(--shirt)"],
+  [document.querySelector("main"), "var(--page)"],
+  [document.querySelector(".contact"), "var(--slate)"],
+]);
+
+const edgeObserver = new IntersectionObserver((entries) => {
+  const atTop = entries.find((entry) => entry.isIntersecting);
+  if (atTop) edge.style.setProperty("--edge", edgeColours.get(atTop.target));
+}, { rootMargin: "0px 0px -100% 0px" });
+
+edgeColours.forEach((colour, section) => edgeObserver.observe(section));
+
 /* Safari on iPhone shows :active styles only when the page listens for touches. */
 document.addEventListener("touchstart", () => {}, { passive: true });
 

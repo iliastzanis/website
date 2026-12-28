@@ -30,13 +30,14 @@
 body, h1, h2, h3, p, dl, dd, ul { margin: 0; }
 
 html {
-  background: var(--shirt); /* seen when scrolling past the end of the footer */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
+/* Safari on iPhone fills the space around its bottom bar with the colour of
+   the body, so the body continues the footer and main carries the page colour. */
 body {
-  background: var(--page);
+  background: var(--shirt);
   color: var(--text);
   font: 400 1.0625rem/1.6 "Commissioner", system-ui, sans-serif;
 }
@@ -186,6 +187,27 @@ a:hover {
   z-index: 1; /* the portrait hangs over the band */
   background: var(--slate);
   color: #fff;
+}
+
+main {
+  padding-bottom: clamp(5rem, 10vw, 8.5rem);
+  background: var(--page);
+}
+
+/* Safari on iPhone gives the status bar the colour of whatever is fixed to the
+   top edge. main.js keeps this strip in the colour of the section behind it.
+   The @supports test matches only Safari on iPhone and iPad. */
+.edge { display: none; }
+
+@supports (-webkit-touch-callout: none) {
+  .edge {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2;
+    display: block;
+    height: 0.75rem;
+    background: var(--edge, var(--slate));
+  }
 }
 
 /* Part of the hero at the top of the page. Once the hero has scrolled away,
@@ -513,7 +535,6 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
 /* Contact --------------------------------------------------------------- */
 
 .contact {
-  margin-top: clamp(5rem, 10vw, 8.5rem);
   padding-top: clamp(3.5rem, 7vw, 5.5rem);
   background: var(--slate);
   color: #fff;
