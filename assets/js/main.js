@@ -6,11 +6,33 @@ document.querySelectorAll("[data-email]").forEach((link) => {
   if ("emailText" in link.dataset) link.textContent = address;
 });
 
-/* Menu: floats once the hero, and the menu in it, is out of view. */
-const masthead = document.querySelector(".masthead");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-new IntersectionObserver(([hero]) => {
-  masthead.classList.toggle("is-floating", !hero.isIntersecting);
+/* Menu: floats once the hero, and the menu in it, is out of view. It slides in, and the
+   same animation runs backwards to slide it out, also when it is only halfway. */
+const masthead = document.querySelector(".masthead");
+let slide = null;
+
+new IntersectionObserver((entries) => {
+  const floating = !entries.at(-1).isIntersecting;
+
+  if (slide) {
+    if (slide.playbackRate > 0 !== floating) slide.reverse();
+    return;
+  }
+
+  masthead.classList.toggle("is-floating", floating);
+  if (!floating || reducedMotion.matches) return;
+
+  slide = masthead.animate(
+    { transform: ["translateY(-150%)", "none"] },
+    { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+  );
+  slide.onfinish = () => {
+    if (slide.playbackRate > 0) return;
+    masthead.classList.remove("is-floating");
+    slide = null;
+  };
 }).observe(document.querySelector(".hero"));
 
 /* Status bar on iPhone: the section at the top edge of the screen sets its colour. */
@@ -41,7 +63,12 @@ const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 let theme = root.dataset.theme;
 let transition = null;
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// On iPhone and iPad a view transition leaves out the part of the page behind Safari's
+// bottom bar, which goes black until it ends. There the colours fade in place instead.
+const isIos = CSS.supports("-webkit-touch-callout", "none");
+const duration = isIos ? 800 : 1100;
+const easing = "cubic-bezier(0.65, 0, 0.35, 1)";
+let fadeEnd;
 
 document.getElementById("theme-button").addEventListener("click", async (event) => {
   const current = theme ?? (systemDark.matches ? "dark" : "light");
@@ -55,15 +82,23 @@ document.getElementById("theme-button").addEventListener("click", async (event) 
     /* storage blocked: the choice lasts for this visit only */
   }
 
-  if (!document.startViewTransition || reducedMotion.matches) {
+  if (reducedMotion.matches) {
     apply();
     return;
   }
 
   event.currentTarget.querySelector("svg").animate(
     { transform: ["rotate(0)", "rotate(360deg)"] },
-    { duration: 600, easing: "ease-in-out" }
+    { duration, easing }
   );
+
+  if (isIos || !document.startViewTransition) {
+    clearTimeout(fadeEnd);
+    root.classList.add("is-fading");
+    apply();
+    fadeEnd = setTimeout(() => root.classList.remove("is-fading"), duration + 100);
+    return;
+  }
 
   // The new theme opens as a circle from the centre of the button.
   const box = event.currentTarget.getBoundingClientRect();
@@ -78,7 +113,7 @@ document.getElementById("theme-button").addEventListener("click", async (event) 
     await started.ready;
     root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 600, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+      { duration, easing, pseudoElement: "::view-transition-new(root)" }
     );
   } catch {
     /* transition skipped (for example a second click): the theme is applied anyway */
