@@ -36,11 +36,17 @@ document.addEventListener("touchstart", () => {}, { passive: true });
 const root = document.documentElement;
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
+// Kept here as well as on <html>, which only changes once a transition is under way:
+// a second click before that would otherwise pick the same theme again.
+let theme = root.dataset.theme;
+let transition = null;
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.getElementById("theme-button").addEventListener("click", async (event) => {
-  const current = root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+  const current = theme ?? (systemDark.matches ? "dark" : "light");
   const next = current === "dark" ? "light" : "dark";
+  theme = next;
   const apply = () => { root.dataset.theme = next; };
 
   try {
@@ -66,7 +72,10 @@ document.getElementById("theme-button").addEventListener("click", async (event) 
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
   try {
-    await document.startViewTransition(apply).ready;
+    const started = document.startViewTransition(apply);
+    transition = started;
+    started.finished.finally(() => { if (transition === started) transition = null; });
+    await started.ready;
     root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
       { duration: 600, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
@@ -75,3 +84,23 @@ document.getElementById("theme-button").addEventListener("click", async (event) 
     /* transition skipped (for example a second click): the theme is applied anyway */
   }
 });
+
+/* While the circle opens, the browser gives every press to <html> instead of the link or
+   button under it. So a press ends the transition, and the click is passed on. */
+const controlAt = ({ clientX, clientY }) => document.elementFromPoint(clientX, clientY)?.closest("a, button");
+let pressed = null;
+
+document.addEventListener("pointerdown", (event) => {
+  pressed = null;
+  if (!transition) return;
+  transition.skipTransition();
+  pressed = controlAt(event);
+}, true);
+
+document.addEventListener("click", (event) => {
+  const control = pressed;
+  pressed = null;
+  if (control && event.target === root && controlAt(event) === control) {
+    control.dispatchEvent(new MouseEvent("click", event)); // the copy keeps Ctrl, Shift and so on
+  }
+}, true);

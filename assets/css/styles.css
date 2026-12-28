@@ -292,6 +292,20 @@ main {
 .masthead a:active::before,
 .theme:active::before { opacity: 0.32; }
 
+/* The area that takes the press. It grows by as much as the item shrinks
+   (1 / 0.92), so a press near the edge still ends on the item it began on. */
+.masthead a::after,
+.theme::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.625rem;
+}
+
+.theme::after { inset: 0; }
+
+.masthead a:active::after,
+.theme:active::after { transform: scale(1.087); }
+
 .theme {
   position: relative;
   display: grid;
@@ -646,7 +660,8 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
   .masthead__inner { gap: 0.75rem; }
   .is-floating .masthead__inner { gap: clamp(0.25rem, 2vw, 0.75rem); padding-inline: clamp(1rem, 5vw, 1.5rem); }
   .is-floating .masthead__nav { gap: clamp(0.5rem, 3vw, 0.75rem); }
-  .masthead a::before { inset-inline: -0.3125rem; }
+  .masthead a::before,
+  .masthead a::after { inset-inline: -0.3125rem; }
   .masthead__nav { flex: 1; gap: 0.75rem; justify-content: space-between; margin: 0; }
 
 
