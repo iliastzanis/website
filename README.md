@@ -1,30 +1,32 @@
 # iliastzanis.com
 
-Personal site of Ilias Tzanis, served by GitHub Pages at [iliastzanis.com](https://iliastzanis.com).
+[![Ilias Tzanis, software engineer](assets/img/share.jpg)](https://iliastzanis.com)
 
-Plain HTML, CSS and JavaScript. There is no build step and nothing loads from a third party.
+My personal website and CV, live at **[iliastzanis.com](https://iliastzanis.com)**.
 
-## Run it locally
+It is written by hand in HTML, CSS and JavaScript, with no framework, no build step and nothing loaded from third
+parties.
 
-```bash
-python -m http.server 8000
-```
+## The design
 
-Then open http://localhost:8000.
+Everything comes from one photo. The slate is its background, the black is my T-shirt, and the double white line on the
+collar became the detail that ties the page together:
 
-## Where things are
+- it draws itself beside my work history as you scroll
+- it runs around the menu and the boxes
+- it works like elastic under the buttons: it stretches when you press and swings back when you let go
+- it closes the page as a full collar in the footer
 
-- `index.html`: all of the content
-- `assets/css/styles.css`: styles. The colours at the top are taken from the portrait, so change them together
-- `assets/js/main.js`: email link and theme switch
-- `assets/img/`: portrait (`cutout` `.webp` files for the page, `.jpg` for search engines) and `share.jpg` for link previews
-- `cv/`: the source of the CV, one A4 page
-- `assets/pdf/IliasTzanisCV.pdf`: the CV behind the download link
+## Under the hood
 
-## Update the CV
+- **Theme:** light or dark follows the visitor's system, and switching opens the new theme as a circle with the View
+  Transitions API
+- **Motion:** CSS scroll-driven animation and `linear()` spring easing, switched off for visitors who prefer reduced
+  motion
+- **Type:** one variable font, whose letters grow heavier on hover
+- **CV:** a single A4 page built with the same HTML and CSS
 
-Edit `cv/index.html`, open http://localhost:8000/cv/ in Chrome, and print it to PDF with background graphics on and
-margins set to none. Save it as `assets/pdf/IliasTzanisCV.pdf`. The page has a fixed height and hides what does not fit,
-so check that nothing is cut off at the bottom.
+## Credits
 
-Fonts: `assets/fonts/`: [Commissioner](https://github.com/kosbarts/Commissioner), under the SIL Open Font License
+The typeface is [Commissioner](https://github.com/kosbarts/Commissioner) by Kostas Bartsokas, under the
+[SIL Open Font License](assets/fonts/OFL.txt).
