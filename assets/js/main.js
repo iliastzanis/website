@@ -9,7 +9,8 @@ document.querySelectorAll("[data-email]").forEach((link) => {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Menu: floats once the hero, and the menu in it, is out of view. It slides in, and the
-   same animation runs backwards to slide it out, also when it is only halfway. */
+   same animation runs backwards to slide it out, also when it is only halfway. Out is
+   three times as fast, so the pill does not hang over the hero once the page is at the top. */
 const masthead = document.querySelector(".masthead");
 let slide = null;
 
@@ -17,7 +18,10 @@ new IntersectionObserver((entries) => {
   const floating = !entries.at(-1).isIntersecting;
 
   if (slide) {
-    if (slide.playbackRate > 0 !== floating) slide.reverse();
+    if (slide.playbackRate > 0 !== floating) {
+      slide.playbackRate = floating ? 1 : -3;
+      slide.play();
+    }
     return;
   }
 
