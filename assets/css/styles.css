@@ -246,7 +246,8 @@ main {
   pointer-events: none; /* only the pill itself takes clicks */
 }
 
-/* The white line just inside the edge is the piping on the shirt collar. */
+/* Two white lines, as on the shirt collar. The outer one is the edge of the pill: without
+   it the text behind looks cut off in empty space on black sections. */
 .is-floating .masthead__inner {
   width: auto;
   padding: 0.25rem 1.5rem;
@@ -254,6 +255,7 @@ main {
   background: var(--shirt);
   outline: 1.5px solid #fff;
   outline-offset: -5px;
+  box-shadow: 0 0 0 1.5px #fff;
   pointer-events: auto;
 }
 
