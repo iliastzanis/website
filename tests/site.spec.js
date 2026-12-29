@@ -40,22 +40,72 @@ test.describe("menu", () => {
     await scrollTo(page, (await heroHeight(page)) + 100);
     await expectPill(page);
 
-    // Read from the animation instead of timed, so a slow machine cannot change the result.
+    // Read from the transition instead of timed, so a slow machine cannot change the result.
     const slideOut = await page.evaluate(
       () =>
         new Promise((resolve) => {
-          const masthead = document.querySelector(".masthead");
-          const check = () => {
-            const slide = masthead.getAnimations().find((animation) => animation.playbackRate < 0);
-            if (slide) resolve(slide.effect.getTiming().duration / -slide.playbackRate);
-            else requestAnimationFrame(check);
-          };
+          document.querySelector(".masthead").addEventListener("transitionrun", ({ target, currentTarget }) => {
+            if (target === currentTarget) resolve(target.getAnimations()[0].effect.getTiming().duration);
+          });
           scrollTo({ top: 0, behavior: "instant" });
-          check();
         })
     );
     expect(slideOut).toBeLessThanOrEqual(250); // 200 ms by design
     await expectHeroMenu(page);
+  });
+
+  // Reported 29 Dec 2026: Chrome did not draw the slide out, although the layout was right.
+  // So this reads the frames on the screen. It only went wrong now and then, hence the repeats.
+  test("slides out on the screen every time", async ({ page }, { project }) => {
+    test.skip(project.name !== "desktop-chrome", "recording frames needs Chrome's own protocol");
+    // Only the pill stays black, on plain colours.
+    await page.addStyleTag({
+      content: `.hero *, .band *, main * { visibility: hidden !important; }
+        .hero { background: blue !important; }
+        .band, main { background: lime !important; }`,
+    });
+
+    const cdp = await page.context().newCDPSession(page);
+    let frames = [];
+    cdp.on("Page.screencastFrame", ({ data, sessionId }) => {
+      frames.push(data);
+      cdp.send("Page.screencastFrameAck", { sessionId }).catch(() => {}); // stopped in the meantime
+    });
+
+    const wheel = async (distance) => {
+      for (let turn = 0; turn < 10; turn += 1) {
+        await page.mouse.wheel(0, distance / 10);
+        await page.waitForTimeout(25);
+      }
+    };
+    const distance = (await heroHeight(page)) + 200;
+    await page.mouse.move(100, 400);
+
+    for (let round = 1; round <= 8; round += 1) {
+      await wheel(distance);
+      await expectPill(page);
+      frames = [];
+      await cdp.send("Page.startScreencast", { format: "png" });
+      await wheel(-distance - 200);
+      await expectHeroMenu(page);
+      await cdp.send("Page.stopScreencast");
+
+      const bottoms = await page.evaluate(async (images) => {
+        const found = [];
+        for (const image of images) {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d");
+          context.drawImage(bitmap, 0, 0);
+          const { data } = context.getImageData(bitmap.width / 2, 0, 1, 80); // between two links
+          let bottom = 0;
+          for (let y = 0; y < 80; y += 1) if (Math.max(...data.slice(y * 4, y * 4 + 3)) < 60) bottom = y;
+          found.push(bottom);
+        }
+        return found;
+      }, frames);
+      const halfway = bottoms.filter((bottom) => bottom > 0 && bottom < 58);
+      expect(halfway.length, `round ${round}, bottom of the pill per frame: ${bottoms.join(" ")}`).toBeGreaterThan(1);
+    }
   });
 
   test("ends in the right place when the direction changes halfway", async ({ page }) => {
@@ -105,15 +155,11 @@ test.describe("menu", () => {
 
   test("appears without sliding for visitors who prefer reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    // Counted from the start: a slide that has already ended is no longer listed anywhere.
     await page.evaluate(() => {
-      const masthead = document.querySelector(".masthead");
-      const { animate } = masthead;
       window.slides = 0;
-      masthead.animate = (...options) => {
-        window.slides += 1;
-        return animate.apply(masthead, options);
-      };
+      document.querySelector(".masthead").addEventListener("transitionrun", ({ target, currentTarget }) => {
+        if (target === currentTarget) window.slides += 1;
+      });
     });
     await scrollTo(page, (await heroHeight(page)) + 100);
     await expectPill(page);

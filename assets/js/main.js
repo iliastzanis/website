@@ -11,37 +11,26 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Phones and tablets: the same motion on a small screen feels slow, so it is shorter there.
 const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
-/* Menu: floats once the hero, and the menu in it, is out of view. It slides in, and the
-   same animation runs backwards to slide it out, also when it is only halfway. Out is
-   faster, so the pill does not hang over the hero once the page is at the top. */
+/* Menu: floats once the hero, and the menu in it, is out of view. The slide in and out are
+   transitions in styles.css, so a change of direction continues from where the pill is.
+   Do not replay one animation backwards instead: Chrome then often skips the slide out. */
 const masthead = document.querySelector(".masthead");
-const slideIn = isTouch ? 350 : 600;
-const slideOut = 200;
-let slide = null;
 
-new IntersectionObserver((entries) => {
-  const floating = !entries.at(-1).isIntersecting;
-
-  if (slide) {
-    if (slide.playbackRate > 0 !== floating) {
-      slide.playbackRate = floating ? 1 : -slideIn / slideOut;
-      slide.play();
-    }
+new IntersectionObserver(async (entries) => {
+  if (!entries.at(-1).isIntersecting) {
+    masthead.classList.add("is-floating");
+    masthead.getBoundingClientRect(); // applies the start position, so there is something to slide from
+    masthead.classList.remove("slides-out");
+    masthead.classList.add("slides-in");
     return;
   }
 
-  masthead.classList.toggle("is-floating", floating);
-  if (!floating || reducedMotion.matches) return;
+  if (!masthead.classList.contains("slides-in")) return;
+  masthead.classList.replace("slides-in", "slides-out");
+  await Promise.allSettled(masthead.getAnimations().map((slide) => slide.finished));
 
-  slide = masthead.animate(
-    { transform: ["translateY(-150%)", "none"] },
-    { duration: slideIn, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
-  );
-  slide.onfinish = () => {
-    if (slide.playbackRate > 0) return;
-    masthead.classList.remove("is-floating");
-    slide = null;
-  };
+  // Not when the visitor turned back halfway: then it is sliding in again.
+  if (masthead.classList.contains("slides-out")) masthead.classList.remove("is-floating", "slides-out");
 }).observe(document.querySelector(".hero"));
 
 /* Status bar on iPhone: the section at the top edge of the screen sets its colour. */
