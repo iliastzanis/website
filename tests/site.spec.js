@@ -40,18 +40,22 @@ test.describe("menu", () => {
     await scrollTo(page, (await heroHeight(page)) + 100);
     await expectPill(page);
 
-    const time = await page.evaluate(
+    // Read from the animation instead of timed, so a slow machine cannot change the result.
+    const slideOut = await page.evaluate(
       () =>
         new Promise((resolve) => {
-          const start = performance.now();
-          new MutationObserver(() => resolve(performance.now() - start)).observe(
-            document.querySelector(".masthead"),
-            { attributeFilter: ["class"] }
-          );
+          const masthead = document.querySelector(".masthead");
+          const check = () => {
+            const slide = masthead.getAnimations().find((animation) => animation.playbackRate < 0);
+            if (slide) resolve(slide.effect.getTiming().duration / -slide.playbackRate);
+            else requestAnimationFrame(check);
+          };
           scrollTo({ top: 0, behavior: "instant" });
+          check();
         })
     );
-    expect(time).toBeLessThan(450); // 200 ms by design, 600 ms when it was broken
+    expect(slideOut).toBeLessThanOrEqual(250); // 200 ms by design
+    await expectHeroMenu(page);
   });
 
   test("ends in the right place when the direction changes halfway", async ({ page }) => {
@@ -101,11 +105,21 @@ test.describe("menu", () => {
 
   test("appears without sliding for visitors who prefer reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
+    // Counted from the start: a slide that has already ended is no longer listed anywhere.
+    await page.evaluate(() => {
+      const masthead = document.querySelector(".masthead");
+      const { animate } = masthead;
+      window.slides = 0;
+      masthead.animate = (...options) => {
+        window.slides += 1;
+        return animate.apply(masthead, options);
+      };
+    });
     await scrollTo(page, (await heroHeight(page)) + 100);
     await expectPill(page);
-    expect(await page.evaluate(() => document.querySelector(".masthead").getAnimations().length)).toBe(0);
     await scrollTo(page, 0);
     await expectHeroMenu(page);
+    expect(await page.evaluate(() => window.slides)).toBe(0);
   });
 });
 
