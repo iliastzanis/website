@@ -16,8 +16,12 @@
   --shirt: #16151a;
   --overlap: 0.115;
 
+  /* The column everything stands in. The name fills it from edge to edge,
+     except in a low window, where --u also follows the height. */
+  --column: min(88vw, 92rem);
+
   /* The width of the portrait. The hero and the band below are laid out from it. */
-  --u: min(1vw, 1.9svh);
+  --u: min(var(--column) / 88, 2.1svh);
   --photo: calc(32 * var(--u));
 
   --page: light-dark(#ffffff, #20242d);
@@ -171,7 +175,7 @@ a:hover {
 .button:focus-visible { outline-offset: 6px; }
 
 .wrap {
-  width: min(70rem, 100% - 3rem);
+  width: var(--column);
   margin-inline: auto;
 }
 
@@ -193,7 +197,7 @@ a:hover {
    between the two words. Every size here is a multiple of --u, so the whole
    composition scales as one piece with the window. */
 .hero {
-  --gap: calc(0.43 * var(--photo)); /* the width of the head */
+  --gap: calc(0.48 * var(--photo)); /* the width of the head, ears included */
   position: relative;
   z-index: 1; /* the portrait hangs over the band */
   background: var(--slate);
@@ -353,11 +357,12 @@ main {
   grid-row: 1;
   align-self: center;
   margin-top: calc(-0.21 * var(--photo));
-  font-size: calc(17 * var(--u));
+  font-size: calc(16.6 * var(--u));
   font-weight: 760;
   font-variation-settings: "FLAR" 100, "VOLM" 100;
   line-height: 1;
   letter-spacing: -0.045em;
+  translate: -0.036em; /* the letters, not the space around them, meet the edges of the column */
   animation: from-behind 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
@@ -407,6 +412,10 @@ main {
   line-height: 1.14;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+@media (min-width: 821px) {
+  .band__inner div > p { text-wrap: pretty; } /* no short last line */
 }
 
 .band__links,
@@ -524,7 +533,7 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
 
 .product h3 {
   /* As large as the column allows. */
-  font-size: min(10.5rem, (100vw - 3rem) / 6.5);
+  font-size: calc(var(--column) / 6.5);
   font-weight: 740;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -585,7 +594,7 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
   max-width: none;
   margin-top: clamp(1.75rem, 4vw, 3rem);
   /* The address is about 10em wide: one line across the column. */
-  font-size: min(6.85rem, (100vw - 3rem) / 10.3);
+  font-size: calc(var(--column) / 10.3);
   font-weight: 740;
   font-variation-settings: "FLAR" 100, "VOLM" 100;
   line-height: 1.2;
@@ -651,13 +660,15 @@ section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
 @media (max-width: 820px) {
   /* The words stack, and the hair overlaps the foot of the second one. */
   html { scroll-padding-top: 1.5rem; } /* keeps headings clear of the floating menu */
-  :root { --photo: min(78vw, 26rem); }
+  :root { --column: calc(100vw - 3rem); --photo: min(78vw, 26rem); }
+  .wrap { width: calc(100% - 3rem); }
 
   .hero__stage { grid-template-columns: minmax(0, 1fr); }
 
   .name span {
     justify-self: start;
     margin: 0 0 0 5vw;
+    translate: none;
     font-size: 30vw;
     line-height: 0.86;
   }

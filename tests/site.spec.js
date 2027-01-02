@@ -204,3 +204,40 @@ test("the CV and the images exist", async ({ page, request }) => {
   expect(files.length).toBeGreaterThan(1);
   for (const file of files) expect((await request.get(file)).status(), file).toBe(200);
 });
+
+// Reported 2 Jan 2027: on a large screen the name ran far outside the column of the
+// page, and the head covered the end of "Ilias".
+test.describe("hero on a desktop", () => {
+  for (const [width, height] of [[1024, 768], [1440, 900], [1920, 950], [2560, 1270]]) {
+    test(`name, menu and text share one column at ${width}x${height}`, async ({ page }, { project }) => {
+      test.skip(!project.name.startsWith("desktop"), "phones stack the name");
+      await page.emulateMedia({ reducedMotion: "reduce" }); // the name slides in otherwise
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => document.fonts.ready);
+
+      const box = await page.evaluate(() => {
+        const sides = (selector) => {
+          const { left, right } = document.querySelector(selector).getBoundingClientRect();
+          return { left, right };
+        };
+        return {
+          menu: sides(".masthead__inner"),
+          text: sides(".band__inner"),
+          ilias: sides(".name span:first-child"),
+          tzanis: sides(".name span:last-child"),
+          photo: sides(".portrait"),
+        };
+      });
+
+      expect(box.text).toEqual(box.menu);
+      // The box of a word is a little wider than its letters.
+      const slack = width * 0.012;
+      expect(Math.abs(box.ilias.left - box.menu.left)).toBeLessThan(slack);
+      expect(Math.abs(box.tzanis.right - box.menu.right)).toBeLessThan(slack);
+      // The ears span 25% to 73% of the photo.
+      const photo = box.photo.right - box.photo.left;
+      expect(box.ilias.right).toBeLessThan(box.photo.left + photo * 0.26);
+      expect(box.tzanis.left).toBeGreaterThan(box.photo.left + photo * 0.72);
+    });
+  }
+});
