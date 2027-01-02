@@ -415,7 +415,7 @@ main {
 }
 
 @media (min-width: 821px) {
-  .band__inner div > p { text-wrap: pretty; } /* no short last line */
+  .band__inner div > p { max-width: 34rem; } /* three even lines on a large screen */
 }
 
 .band__links,
