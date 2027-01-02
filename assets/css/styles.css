@@ -15,6 +15,7 @@
   --slate: #606e87;
   --shirt: #16151a;
   --overlap: 0.115;
+  --menu: 4rem; /* room for the menu above the portrait */
 
   /* The column everything stands in. The name fills it from edge to edge,
      except in a low window, where --u also follows the height. */
@@ -38,6 +39,8 @@
 body, h1, h2, h3, p, dl, dd, ul { margin: 0; }
 
 html {
+  /* Larger than 1920 x 950, everything grows with the window, by a fifth at most. */
+  font-size: clamp(100%, min(0.833vw, 1.68svh), 120%);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -348,7 +351,7 @@ main {
   grid-template-columns: auto var(--gap) auto;
   justify-content: center;
   overflow-x: clip;
-  padding-top: 4rem; /* room for the menu */
+  padding-top: var(--menu);
 }
 
 .name { display: contents; }
@@ -397,6 +400,16 @@ main {
   padding-block: calc(var(--photo) * var(--overlap) + 1.5rem) 3.5rem;
   background: var(--shirt);
   color: #fff;
+}
+
+/* The shirt runs to the bottom of the first screen: everything the hero leaves
+   over. Otherwise the empty top of the next section shows as a strip below it. */
+@media (min-width: 821px) and (min-aspect-ratio: 1) {
+  .band {
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - var(--menu) - var(--photo) * (1 - var(--overlap)));
+  }
 }
 
 .band__inner {

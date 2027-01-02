@@ -241,3 +241,14 @@ test.describe("hero on a desktop", () => {
     });
   }
 });
+
+// Reported 2 Jan 2027: the black ended above the bottom of the window, and the empty
+// top of the next section showed as a strip below it.
+for (const [width, height] of [[1024, 768], [1440, 900], [1920, 1080], [2560, 1270], [2560, 1440]]) {
+  test(`the black band reaches the bottom of the first screen at ${width}x${height}`, async ({ page }, { project }) => {
+    test.skip(!project.name.startsWith("desktop"), "on phones the text is taller than the screen");
+    await page.setViewportSize({ width, height });
+    const end = await page.evaluate(() => document.querySelector(".band").getBoundingClientRect().bottom);
+    expect(end).toBeGreaterThanOrEqual(height - 0.5);
+  });
+}
